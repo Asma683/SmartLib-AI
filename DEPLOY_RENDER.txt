@@ -1,0 +1,17 @@
+SMARTLIB - RENDER DEPLOYMENT
+
+1. Revoke the API key that was exposed in the chat and create a new Gemini API key. Do not put it in any source file or commit it to GitHub.
+2. Upload this project to a GitHub repository (or update your existing repository) including render.yaml at the repository root.
+3. In Render, choose New > Blueprint and connect the repository. Render reads render.yaml.
+   Alternatively create a Web Service manually with:
+   Root Directory: ai_version
+   Build Command: pip install -r requirements.txt
+   Start Command: gunicorn server:app --bind 0.0.0.0:$PORT
+4. In the Render service Environment settings, add GEMINI_API_KEY with the NEW key. Keep MODEL=gemini-2.5-flash. Save and deploy.
+5. Open the onrender.com URL and test the home page, book search, and AI chat.
+
+IMPORTANT
+- The frontend calls /api/chat using a relative URL, so serving the page and API from the same Flask service is correct.
+- Never add the Gemini key to index.html, data.js, GitHub, screenshots, or messages.
+- The free Render service may sleep after inactivity and take a little time to wake.
+- The books' availability/copies and publication details are described in the project's README as sample/approximate data; verify them before presenting them as official library records.

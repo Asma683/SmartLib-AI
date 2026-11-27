@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: smartlib-library
+    runtime: python
+    plan: free
+    rootDir: ai_version
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MODEL
+        value: gemini-2.5-flash
